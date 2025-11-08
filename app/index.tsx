@@ -1,56 +1,50 @@
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
-import { Link, Stack } from 'expo-router';
-import { MoonStarIcon, StarIcon, SunIcon } from 'lucide-react-native';
+import { Stack } from 'expo-router';
+import { MoonStarIcon, SunIcon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
-import { Image, type ImageStyle, View } from 'react-native';
-
-const LOGO = {
-  light: require('@/assets/images/react-native-reusables-light.png'),
-  dark: require('@/assets/images/react-native-reusables-dark.png'),
-};
+import { View } from 'react-native';
+import { useQuery } from 'convex/react';
+import { api } from '@/convex/_generated/api';
 
 const SCREEN_OPTIONS = {
-  title: 'React Native Reusables',
+  title: 'Flint - Bible AI',
   headerTransparent: true,
   headerRight: () => <ThemeToggle />,
 };
 
-const IMAGE_STYLE: ImageStyle = {
-  height: 76,
-  width: 76,
-};
-
 export default function Screen() {
   const { colorScheme } = useColorScheme();
+  // Test Convex connection
+  const message = useQuery(api.messages.list);
 
   return (
     <>
       <Stack.Screen options={SCREEN_OPTIONS} />
       <View className="flex-1 items-center justify-center gap-8 p-4">
-        <Image source={LOGO[colorScheme ?? 'light']} style={IMAGE_STYLE} resizeMode="contain" />
-        <View className="gap-2 p-4">
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
-            1. Edit <Text variant="code">app/index.tsx</Text> to get started.
+        <View className="gap-4 p-4">
+          <Text className="text-center text-3xl font-bold">
+            Welcome to Flint 📖
           </Text>
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
-            2. Save to see your changes instantly.
+          <Text className="text-center text-lg text-muted-foreground">
+            Your AI-powered Bible companion
           </Text>
-        </View>
-        <View className="flex-row gap-2">
-          <Link href="https://reactnativereusables.com" asChild>
-            <Button>
-              <Text>Browse the Docs</Text>
-            </Button>
-          </Link>
-          <Link href="https://github.com/founded-labs/react-native-reusables" asChild>
-            <Button variant="ghost">
-              <Text>Star the Repo</Text>
-              <Icon as={StarIcon} />
-            </Button>
-          </Link>
+
+          {/* Convex Connection Test */}
+          <View className="mt-8 rounded-lg border border-border bg-card p-4">
+            <Text className="text-sm font-medium mb-2">Backend Status:</Text>
+            <Text className="text-sm text-muted-foreground">
+              {message ?? 'Connecting to Convex...'}
+            </Text>
+          </View>
+
+          <View className="mt-8">
+            <Text className="text-center text-sm text-muted-foreground">
+              Stack: Expo + Convex + React Native Reusables
+            </Text>
+          </View>
         </View>
       </View>
     </>
